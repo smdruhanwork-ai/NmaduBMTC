@@ -1,0 +1,968 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NAMDU BMTC</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+    body {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      width: 100%;
+      height: 100%;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    /* Animated gradient background */
+    .animated-background {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(-45deg, #6366f1, #8b5cf6, #a855f7, #7c3aed);
+      background-size: 400% 400%;
+      animation: gradientMove 30s ease infinite;
+      z-index: -1;
+    }
+
+    @keyframes gradientMove {
+      0% {
+        background-position: 0% 50%;
+      }
+      50% {
+        background-position: 100% 50%;
+      }
+      100% {
+        background-position: 0% 50%;
+      }
+    }
+
+    /* Floating particles */
+    .particles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .particle {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 50%;
+      animation: float 20s infinite;
+    }
+
+    .particle:nth-child(1) {
+      width: 80px;
+      height: 80px;
+      left: 10%;
+      top: 20%;
+      animation-delay: 0s;
+      animation-duration: 25s;
+    }
+
+    .particle:nth-child(2) {
+      width: 60px;
+      height: 60px;
+      left: 70%;
+      top: 60%;
+      animation-delay: 5s;
+      animation-duration: 20s;
+    }
+
+    .particle:nth-child(3) {
+      width: 100px;
+      height: 100px;
+      left: 50%;
+      top: 10%;
+      animation-delay: 10s;
+      animation-duration: 30s;
+    }
+
+    .particle:nth-child(4) {
+      width: 50px;
+      height: 50px;
+      left: 20%;
+      top: 70%;
+      animation-delay: 3s;
+      animation-duration: 22s;
+    }
+
+    .particle:nth-child(5) {
+      width: 70px;
+      height: 70px;
+      left: 80%;
+      top: 30%;
+      animation-delay: 8s;
+      animation-duration: 28s;
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translate(0, 0) rotate(0deg);
+        opacity: 0.3;
+      }
+      25% {
+        transform: translate(100px, -100px) rotate(90deg);
+        opacity: 0.5;
+      }
+      50% {
+        transform: translate(50px, 100px) rotate(180deg);
+        opacity: 0.3;
+      }
+      75% {
+        transform: translate(-100px, -50px) rotate(270deg);
+        opacity: 0.5;
+      }
+    }
+
+    .app-container {
+      width: 100%;
+      min-height: 100%;
+      padding: 24px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 32px;
+      animation: fadeInDown 0.8s ease-out;
+    }
+
+    .app-icon {
+      width: 80px;
+      height: 80px;
+      margin: 0 auto 16px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      animation: bounce 2s ease-in-out infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    .header h1 {
+      margin: 0 0 8px 0;
+      font-size: 32px;
+      font-weight: 700;
+      color: #ffffff;
+      text-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      letter-spacing: -0.5px;
+    }
+
+    .header p {
+      margin: 0;
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.9);
+      font-weight: 500;
+    }
+
+    /* iOS-style frosted glass card */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 24px;
+      padding: 24px;
+      width: 100%;
+      max-width: 600px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+      margin-bottom: 24px;
+      animation: fadeInUp 0.8s ease-out 0.2s both;
+    }
+
+    .search-group {
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .search-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .search-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    .search-icon {
+      font-size: 18px;
+    }
+
+    .input-wrapper {
+      position: relative;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 16px 16px 16px 50px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 16px;
+      font-size: 16px;
+      transition: all 0.3s ease;
+      background: rgba(255, 255, 255, 0.9);
+      outline: none;
+      color: #333;
+      font-weight: 500;
+    }
+
+    .search-input:focus {
+      border-color: rgba(255, 255, 255, 0.8);
+      background: #ffffff;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+      transform: translateY(-2px);
+    }
+
+    .input-icon {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 20px;
+      pointer-events: none;
+    }
+
+    .message-container {
+      background: rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 24px;
+      padding: 48px 32px;
+      width: 100%;
+      max-width: 600px;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+      animation: fadeIn 0.8s ease-out 0.4s both;
+    }
+
+    .message-icon {
+      font-size: 64px;
+      margin-bottom: 20px;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.1);
+      }
+    }
+
+    .message-text {
+      font-size: 18px;
+      color: #ffffff;
+      line-height: 1.6;
+      font-weight: 500;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .results-container {
+      width: 100%;
+      max-width: 900px;
+      display: none;
+      animation: fadeInUp 0.8s ease-out;
+    }
+
+    .results-header {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-radius: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .results-icon {
+      font-size: 24px;
+    }
+
+    .results-count {
+      font-size: 16px;
+      font-weight: 700;
+      color: #6366f1;
+    }
+
+    .results-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .bus-card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+    }
+
+    .bus-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    }
+
+    .bus-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .bus-card-route {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .bus-card-body {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .route-info {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .route-info-icon {
+      font-size: 20px;
+      margin-top: 2px;
+    }
+
+    .route-info-content {
+      flex: 1;
+    }
+
+    .route-info-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #6366f1;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+
+    .route-info-text {
+      font-size: 15px;
+      color: #1f2937;
+      font-weight: 600;
+    }
+
+    .via-section {
+      background: #f8f9fa;
+      padding: 12px;
+      border-radius: 10px;
+      margin-top: 4px;
+    }
+
+    .via-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #6366f1;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+
+    .via-text {
+      font-size: 13px;
+      color: #4b5563;
+      line-height: 1.5;
+    }
+
+    .route-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      color: #ffffff;
+      padding: 8px 16px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 15px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      letter-spacing: 0.5px;
+    }
+
+    .type-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .type-regular {
+      background: rgba(59, 130, 246, 0.3);
+      color: #ffffff;
+      border: 1px solid rgba(59, 130, 246, 0.5);
+    }
+
+    .type-vajra {
+      background: rgba(251, 191, 36, 0.3);
+      color: #ffffff;
+      border: 1px solid rgba(251, 191, 36, 0.5);
+    }
+
+    .type-express {
+      background: rgba(34, 197, 94, 0.3);
+      color: #ffffff;
+      border: 1px solid rgba(34, 197, 94, 0.5);
+    }
+
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+
+
+    @media (max-width: 768px) {
+      .header h1 {
+        font-size: 24px;
+      }
+
+      .app-icon {
+        width: 64px;
+        height: 64px;
+        font-size: 32px;
+      }
+
+      .glass-card {
+        padding: 20px;
+      }
+
+      th, td {
+        padding: 12px 10px;
+        font-size: 12px;
+      }
+
+      .route-badge {
+        font-size: 13px;
+        padding: 6px 12px;
+      }
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body>
+  <div class="animated-background"></div>
+  <div class="particles">
+   <div class="particle"></div>
+   <div class="particle"></div>
+   <div class="particle"></div>
+   <div class="particle"></div>
+   <div class="particle"></div>
+  </div>
+  <div class="app-container">
+   <header class="header">
+    <div class="app-icon">
+     🚌
+    </div>
+    <h1 id="appTitle">NAMDU BMTC</h1>
+    <p>Real-time route search</p>
+   </header>
+   <div class="glass-card">
+    <div class="search-group"><label class="search-label"> <span class="search-icon">📍</span> From </label>
+     <div class="input-wrapper"><span class="input-icon">🟢</span> <input type="text" id="fromSearch" class="search-input" placeholder="Enter starting location...">
+     </div>
+    </div>
+    <div class="search-group"><label class="search-label"> <span class="search-icon">🎯</span> To </label>
+     <div class="input-wrapper"><span class="input-icon">🔴</span> <input type="text" id="toSearch" class="search-input" placeholder="Enter destination...">
+     </div>
+    </div>
+    <div class="search-group"><label class="search-label"> <span class="search-icon">🎫</span> Bus Number (Optional) </label>
+     <div class="input-wrapper"><span class="input-icon">🔢</span> <input type="text" id="routeSearch" class="search-input" placeholder="Enter bus number...">
+     </div>
+    </div>
+   </div>
+   <div id="messageContainer" class="message-container">
+    <div class="message-icon">
+     🚏
+    </div>
+    <div class="message-text" id="messageText">
+     Start typing to search bus routes
+    </div>
+   </div>
+   <div id="resultsContainer" class="results-container">
+    <div class="results-header"><span class="results-icon">✅</span>
+     <div class="results-count" id="resultsCount">
+      0 routes found
+     </div>
+    </div>
+    <div class="results-list" id="resultsList"></div>
+   </div>
+  </div>
+  <script>
+    const defaultConfig = {
+      app_title: "NAMDU BMTC",
+      search_placeholder: "Search by location...",
+      route_placeholder: "Search by route number...",
+      empty_message: "Start typing to search bus routes",
+      no_results_message: "No routes found matching your search"
+    };
+
+    // Sample BMTC data structure (replace with your actual data)
+    const bmtcData = [
+      { "No": "60A", "Type": "Regular", "Origin": "Jayanagar 9th Block", "Destination": "Vijayanagar", "Via": "Jayanagar 9th Block, Jayanagar South End, Gandhi Bazaar, Mysore Road Satellite Bus stand" },
+    { "No": "60E", "Type": "Regular", "Origin": "BTM layout", "Destination": "Vijayanagar", "Via": "Banashankari 1st Stage, Hanmanthnagara Ward Office, Chamrajpet, KR Market, Cantonment Railway Station, JC Nagar, Rehmat Nagar" },
+    { "No": "61", "Type": "Regular", "Origin": "KBS(Majestic)", "Destination": "Vijaynagar", "Via": "*(No intermediate stops listed)*" },
+    { "No": "61A, G", "Type": "Regular", "Origin": "KBS (Majestic)", "Destination": "Chandra Layout", "Via": "Vijaynagar" },
+    { "No": "61B", "Type": "Regular", "Origin": "KBS (Majestic)", "Destination": "Vijaynagar (Maruthi Mandir)", "Via": "*(No intermediate stops listed)*" },
+    { "No": "61C", "Type": "Regular", "Origin": "KBS (Majestic)", "Destination": "BCC Layout", "Via": "Vijaynagar, Rajajinagar 6th Block, Sujatha" },
+    { "No": "61F", "Type": "Regular", "Origin": "KBS(Majestic)", "Destination": "Subbanna Garden/GKW Layout", "Via": "Vijaynagar (Maruthi Mandir), Vijaynagar, Rajajinagar 6th Block, Sujatha" },
+    { "No": "61J", "Type": "Regular", "Origin": "KBS (Majestic)", "Destination": "Chandra Layout 1st Stage", "Via": "Vijaynagar" },
+    { "No": "63", "Type": "Regular", "Origin": "Shivajinagar", "Destination": "Vijaynagar", "Via": "*(No intermediate stops listed)*" },
+    { "No": "64", "Type": "Regular", "Origin": "Shivajinagar", "Destination": "Hampinagar (RPC Layout)", "Via": "Vijaynagar, West of Chord Road, Yeshwantpur" },
+    { "No": "65B", "Type": "Regular", "Origin": "Banashankari", "Destination": "K.H.B.Colony", "Via": "South End, Gandhi Bazaar, Chamrajpet, Magadi Road" },
+    { "No": "75", "Type": "Regular", "Origin": "Malleshwaram 18th cross", "Destination": "Vijayanagar", "Via": "Rajajinagar" },
+    { "No": "75B", "Type": "Regular", "Origin": "Mathikere", "Destination": "Vijayanagar", "Via": "Malleshwaram, Srirampura, Rajajinagar" },
+    { "No": "77B", "Type": "Regular", "Origin": "NR Colony", "Destination": "Mahalakshmi Layout", "Via": "Chamrajpet, Magadi Road" },
+    { "No": "77C", "Type": "Regular", "Origin": "NR Colony", "Destination": "Nandini Layout", "Via": "*(No intermediate stops listed)*" },
+    { "No": "80A", "Type": "Regular", "Origin": "Nandini Layout", "Destination": "KBS (Majestic)", "Via": "Saraswathipura, Rajajinagar 1st Block, Navrang, ESI, Ram Mandir, Sujatha Talkies, Okalipura" },
+    { "No": "80B", "Type": "Regular", "Origin": "JaiMaruthinagar", "Destination": "KBS (Majestic)", "Via": "Nandini Layout, Saraswathipura, Rajajinagar 1st Block, Navrang, ESI, Ram Mandir, Sujatha Talkies, Okalipura" },
+    { "No": "80C", "Type": "Regular", "Origin": "Goraguntepalya", "Destination": "KBS (Majestic)", "Via": "Nandini Layout, Saraswathipura, Rajajinagar 1st Block, Navrang, ESI, Ram Mandir, Sujatha Talkies, Okalipura" },
+    { "No": "86E", "Type": "Regular", "Origin": "Jayanagar 9th Block", "Destination": "K.H.B.Colony", "Via": "Jayanagar 4th block, Kempegowda Bus Station, Magadi Road" },
+    { "No": "87", "Type": "Regular", "Origin": "KBS (Majestic)", "Destination": "Hampinagar", "Via": "Okallipuram, Magadi Road, Prasanna, Tollgate, Pipe Line, Railway Gate" },
+    { "No": "88", "Type": "Regular", "Origin": "KBS (Majestic)", "Destination": "Basaveshwara Nagar", "Via": "Sujatha, Ram Mandir" },
+    { "No": "88A", "Type": "Regular", "Origin": "KBS (Majestic)", "Destination": "Basaveshwara Nagar 3rd Stage", "Via": "Sujatha" },
+    { "No": "96", "Type": "Regular", "Origin": "KBS(Majestic)", "Destination": "KBS(Majestic)", "Via": "central, Malleshwaram, Rajajinagar, Modi Hospital, Basaweshwaranagar, Sujatha" },
+    { "No": "90E", "Type": "Regular", "Origin": "Majestic", "Destination": "Yeshvantapur Railway Station", "Via": "Malleshwaram 8th main" },
+    { "No": "96A", "Type": "Regular", "Origin": "KBS(Majestic)", "Destination": "KBS(Majestic)", "Via": "Sujatha, Basaveshwaranagar, Modi Hospital, Rajajinagar, Malleshwaram, Central" },
+    { "No": "96B", "Type": "Regular", "Origin": "KBS(Majestic)", "Destination": "Kamalanagar BEML Layout", "Via": "Sujatha, Basaveshwaranagar" },
+    { "No": "96C", "Type": "Regular", "Origin": "KBS (Majestic)", "Destination": "Kamalanagar", "Via": "Sujatha, Ram Mandir, Basaveshwarnagar" },
+    { "No": "96D", "Type": "Regular", "Origin": "KBS (Majestic)", "Destination": "Kamalanagar", "Via": "Central, Devaiah Park, Modi Hospital" },
+    { "No": "96F", "Type": "Regular", "Origin": "KBS(Majestic)", "Destination": "Bhimjyoti Nagar", "Via": "Modi Hospital (Basaveshwarnagar)" },
+    { "No": "99E", "Type": "Regular", "Origin": "KBS (Majestic)", "Destination": "Chowdeshwari / JP Nagar Bus Station", "Via": "Malleshwaram 8th main" },
+    { "No": "100E", "Type": "Regular", "Origin": "Sadashivanagar", "Destination": "BTM Layout", "Via": "Mount Carmel, Shivajinagar, Shantinagar, Adugodi, Koramangla" },
+    { "No": "104", "Type": "Regular", "Origin": "Sadashivanagar", "Destination": "Majestic", "Via": "Sadashivanagar, Guttahalli Main ROad, Link Road, Central" },
+    { "No": "107D", "Type": "Regular", "Origin": "RT Nagar", "Destination": "JP Nagar 3rd Phase", "Via": "Shivajinagar, Jayanagar 4th Block" },
+    { "No": "112E", "Type": "Regular", "Origin": "Kaval Byrasandra", "Destination": "BTM Layout", "Via": "Indian Express, Richmond Cirlce, Koramangala" },
+    { "No": "115", "Type": "Regular", "Origin": "KBS(Majestic)", "Destination": "Ananda Nagar", "Via": "RT Nagar, Matadahalli, KG road" },
+    { "No": "115A", "Type": "Regular", "Origin": "Kaval Byrasandra", "Destination": "Kamalanagar", "Via": "CBI, Shankar Mutt" },
+    { "No": "114E", "Type": "Regular", "Origin": "SultanPalya", "Destination": "Banashankari", "Via": "Indian Express, Corporation, KR Market" },
+    { "No": "119A", "Type": "Regular", "Origin": "KBS(Majestic)", "Destination": "Chinnapa Garden", "Via": "KG Road" },
+    { "No": "124", "Type": "Regular", "Origin": "KBS(Majestic)", "Destination": "Chinnapa Garden", "Via": "CQAL, Borebank Road" },
+    { "No": "131, 131F", "Type": "Regular", "Origin": "KBS(Majestic)", "Destination": "Domlur Bus Station", "Via": "100ft Road Indiranagar, Ulsoor" },
+    { "No": "137", "Type": "Regular", "Origin": "Yeshvantapur", "Destination": "Domlur", "Via": "Malleshwaram, Mount Carmel, Indian Express, Ulsoor, Indiranagar" },
+    { "No": "137A", "Type": "Regular", "Origin": "Yeshvanthpur", "Destination": "Jeevan Bhima Nagar", "Via": "Malleshwaram, Mount Carmel, Indian Express, Ulsoor, Indiranagar" },
+    { "No": "138", "Type": "Regular", "Origin": "Kempegowda Bus Station", "Destination": "Jeevan Bhima Nagar", "Via": "Corporation, Residency Road, MG Road, Ulsoor, Indiranagar, Thippasandra Cross" },
+    { "No": "138D", "Type": "Regular", "Origin": "Kempegowda Bus Station", "Destination": "Jeevan Bhima Nagar", "Via": "Vidhana Soudha, Shivajinagar, Ulsoor, Indiranagar, Thippasandra Cross" },
+    { "No": "139", "Type": "Regular", "Origin": "Shivajinagar", "Destination": "Jeevan Bhima Nagar", "Via": "Ulsoor, Indiranagar, Thippasandra Cross" },
+    { "No": "144G", "Type": "Regular", "Origin": "Sultanpalya", "Destination": "Rose Garden", "Via": "Viveknagar, Shivajinagar" },
+    { "No": "144H", "Type": "Regular", "Origin": "Nandini Layout", "Destination": "Neelasandra", "Via": "Yeshvantapur, Mekhri Circle, Shivajinagar" },
+    { "No": "144K", "Type": "Regular", "Origin": "Kaval Byrasandra", "Destination": "Rose Garden", "Via": "Shivajinagar" },
+    { "No": "162A", "Type": "Regular", "Origin": "KBS (Majestic)", "Destination": "Madivala", "Via": "Jayanagar 4th Block, BTM Layout, Silk Board" },
+    { "No": "165E", "Type": "Regular", "Origin": "KBS (Majestic)", "Destination": "Adugodi Police Quarters", "Via": "*(Route details not fully specified)*" },
+    { "No": "165G", "Type": "Regular", "Origin": "KBS (Majestic)", "Destination": "Adugodi", "Via": "Hosur Road, Wilson GRoad, KH Road." },
+    { "No": "173", "Type": "Regular", "Origin": "Yeshvantapur", "Destination": "Koramangala", "Via": "Kempegowda Bus Station, Shantinagar" },
+    { "No": "173A", "Type": "Regular", "Origin": "Mathikere", "Destination": "Koramangala", "Via": "Via 173 route" },
+    { "No": "174", "Type": "Regular", "Origin": "Koramangla", "Destination": "Nandini Layout", "Via": "Wilson Garden, Majestic" },
+    { "No": "176", "Type": "Regular", "Origin": "Kaval Byrasandra", "Destination": "Hampinagar", "Via": "Mekhri Circle, Vyalikaval, Malleshwaram Circle, Navarang, Vijayanagar, Maruthi Mandir" },
+    { "No": "180", "Type": "Regular", "Origin": "KHB Colony", "Destination": "Kaval Byrasandra", "Via": "Mekhri Circle, Yeshvantapur" },
+    { "No": "181", "Type": "Regular", "Origin": "Bhima Jyoti Nagar", "Destination": "Jayanagar 9th block", "Via": "Magadi Road, KR Market, Lalbagh West Gate, Jayanagar 4th Block" },
+    { "No": "186", "Type": "Regular", "Origin": "Nandini Layout", "Destination": "Sultan Palya", "Via": "Vyalikaval, Malleshwaram Circle" },
+    { "No": "188", "Type": "Regular", "Origin": "Hosakerahalli", "Destination": "Mathikere", "Via": "Hanumanthanagar, Town Hall, Malleshwaram" },
+    { "No": "188B", "Type": "Regular", "Origin": "Chennamanakere Achukattu", "Destination": "Chowdeshwarinagara", "Via": "Hanumanthanagar, JC Road, Town Hall, Majestic, Malleshwaram" },
+    { "No": "189", "Type": "Regular", "Origin": "JP Nagar 3rd phase", "Destination": "Mahalakshmi Lavout", "Via": "via Majestic, Malleshwaram Circle" },
+    { "No": "190", "Type": "Regular", "Origin": "Srinagar", "Destination": "Jeevan Bhima Nagar", "Via": "Hanumanthanagar, Ramakrishna Ashram, Lalbagh, Richmond circle, Ulsoor, Indiranagar" },
+    { "No": "190A", "Type": "Regular", "Origin": "Avalahalli BDA Park", "Destination": "Jeevan Bhima Nagar", "Via": "via 190 route" },
+    { "No": "197", "Type": "Regular", "Origin": "Jeevan Bhima Nagar", "Destination": "Sultan Palya", "Via": "Indiranagar, Ulsoor, Shivajinagar, Cantonment Railway Station, JC Nagar, RT Nagar" },
+    { "No": "201", "Type": "Regular", "Origin": "Domlur", "Destination": "Srinagar", "Via": "Indiranagar, Ulsoor, Austin Town, Vivek Nagar, Kormangala 100 ft Road, Madivala, Silk Board, Banashankari, Katriguppe, Hosakerehalli Cross, Srinivasanagar" },
+    { "No": "201D", "Type": "Regular", "Origin": "Indiranagar", "Destination": "Madivala Mosque (Madivala Ayyapa Temple)", "Via": "Indiranagar 100 ft Road, Domlur Layout, Inner Ring Road, Kormangala" },
+    { "No": "201G", "Type": "Regular", "Origin": "Jeevanbheemanagar", "Destination": "Banashankari", "Via": "Thippasandra Cross, CMH Road, Indiranagar 100 ft Road, Domlur Layout, Inner Ring Road, Kormangala, Madivala, Silk Board, BTM Layout" },
+    { "No": "201H", "Type": "Regular", "Origin": "Avalahalli", "Destination": "Kormangala 1st Block", "Via": "Madivala, Silk Board, BTM Layout, Jayanagar 5th Block, Banashankari, Devegowda Petrol Bunk" },
+    { "No": "201J", "Type": "Regular", "Origin": "Jeevanbheemanagar", "Destination": "Padmanaba Nagar", "Via": "Thippasandra Cross, CMH Road, Indiranagar 100 ft Road, Inner Ring Road, Kormangala, Madivala, Silk Board, Banashankari, Devegowda Petrol Bunk" },
+    { "No": "201M", "Type": "Regular", "Origin": "Jeevanbheemanagar", "Destination": "Hampinagar", "Via": "Thippasandra Cross, CMH Road, Indiranagar 100 ft Road, Inner Ring Road, Kormangala, Madivala, Silk Board, Banashankari, Devegowda Petrol Bunk, PESIT, Nayandahalli Cross, Attiguppe" },
+    { "No": "201MA", "Type": "Regular", "Origin": "Jeevanbheemanagar", "Destination": "Madivala Mosque (Madivala Ayyapa Temple)", "Via": "Thippasandra Cross, CMH Road, Indiranagar 100 ft Road, Domlur Layout, Inner Ring Road, Kormangala" },
+    { "No": "201MD", "Type": "Regular", "Origin": "Domlur", "Destination": "JP Nagar 6th Phase", "Via": "BTM, Silk Board, DELL" },
+    { "No": "201MJ", "Type": "Regular", "Origin": "Banashankari", "Destination": "Jeevanhalli", "Via": "BTM, Silk Board, Indiranagar" },
+    { "No": "201R", "Type": "Volvo", "Origin": "CV Raman Nagar", "Destination": "Srinagar", "Via": "BEML gate, Thippasandra Cross, CMH Road, Indiranagar 100 ft Road, Kormangala, Madivala, Silk Board, Banashankari, Katriguppe, Hosakerehalli Cross, Bank Colony, Hanumanthnagar" },
+    { "No": "201RC", "Type": "AC Marcopolo", "Origin": "CV Raman Nagar", "Destination": "Chikkalsandra", "Via": "BEML gate, Thippasandra Cross, CMH Road, Indiranagar 100 feet road, Inner Ring Road, Kormangala, Madivala, Silk Board, BTM Layout, Jayanagar 5th Block, Banashankari, Kadirenahalli Cross" },
+    { "No": "201S", "Type": "Corona AC", "Origin": "Domlur", "Destination": "Banashankari", "Via": "Indiranagar 100 ft Road, CMH Road, Trinity Circle, Adugodi, Madiwala, SilkBoard, BTM Layout, Jayanagar 5th Block" },
+    { "No": "201U", "Type": "Regular", "Origin": "AGCS Layout", "Destination": "Bayappanahalli", "Via": "Devegowda Petrol Bunk, Banashankari, BTM Layout, Silk Board, Madivala, Koramangala, Inner Ring Road, Indiranagar 100 ft Road" },
+    { "No": "201V", "Type": "Regular", "Origin": "Jayanagar 4th Block", "Destination": "Neelsandra", "Via": "East End, BTM, Silk Board, Koramangla Water Tank, Koramangla Sony World" },
+    { "No": "211N", "Type": "Regular", "Origin": "KR Market", "Destination": "Bidadi", "Via": "Banashankari, Konanakunte cross, Kaggalipura" },
+    { "No": "212D", "Type": "Regular", "Origin": "KBS (Majestic)", "Destination": "Banashankari, Sarakki, Konanankunte", "Via": "*(Route details not fully specified)*" },
+    { "No": "213V", "Type": "Regular", "Origin": "KR Market", "Destination": "Harohalli", "Via": "Banashankari, Konanakunte Cross, Kaggalipura, Kebbagodi Cross" },
+    { "No": "215Z", "Type": "Regular", "Origin": "KR Market", "Destination": "Bannerghatta", "Via": "Banashankari, Konanakunte cross, Gottigere" },
+    { "No": "222A", "Type": "Regular", "Origin": "Kempegowda Bus station", "Destination": "Kengeri Satellite Town", "Via": "MCTC, Nayandanahalli, kengeri" },
+    { "No": "222D", "Type": "Regular", "Origin": "KR Market", "Destination": "Kengeri Satellite Town", "Via": "via Basavanagudi, Banashankari, Uttarahalli" },
+    { "No": "223J", "Type": "Regular", "Origin": "Doddabasti", "Destination": "Bommanhalli", "Via": "Nayandahalli, Banashankari" },
+    { "No": "224L", "Type": "Regular", "Origin": "KR Market", "Destination": "Konasandra", "Via": "via Banashankari, Uttarahalli" },
+    { "No": "225", "Type": "Regular", "Origin": "Kempegowda Bus Station/Majestic", "Destination": "BEML 5th stage", "Via": "via Ideal Homes Rajarajeshwarinagar Gate, rajarajeswari temple" },
+    { "No": "226W", "Type": "Regular", "Origin": "Banashankari", "Destination": "Bidadi", "Via": "*(Route details not fully specified)*" },
+    { "No": "234B", "Type": "Regular", "Origin": "Ullal Satellite Town", "Destination": "Marathahalli", "Via": "Banashankari, BTM, Silk Board" },
+    { "No": "235N", "Type": "Regular", "Origin": "Nagarbhavi", "Destination": "Jayanagar 9th Block", "Via": "Viajayanagar, MCTC, Chamrajpet" },
+    { "No": "240P", "Type": "Regular", "Origin": "Sunkadkatte", "Destination": "BTM Layout", "Via": "Kamakshipalya, KHB Colony, Vijayanagar, MCTC, Chamrajpet" },
+    { "No": "248", "Type": "Regular", "Origin": "KR Market", "Destination": "Jalhali Cross/Peenya", "Via": "HegganaHalli, Sunkadakat'te, Kamakshipalya, KHB 2nd Stage Colony, Vijayanagar, MCTC" },
+    { "No": "248SA/60A", "Type": "Regular", "Origin": "Jalahalli Cross", "Destination": "Jayanagar 9th block", "Via": "via Sunkadgatte, 240P" },
+    { "No": "270H", "Type": "Regular", "Origin": "Jalahalli Cross", "Destination": "JP Nagar 6th phase", "Via": "Mathikere, Mekhri Circle, Shivajinagar, Shantinagar, Jayanagar 4th block" },
+    { "No": "270HA", "Type": "Regular", "Origin": "Jayanagar 9th block", "Destination": "Sharadamba nagar", "Via": "Jayanagar TTMC, Lalbagh, Corporation, Swastik, Malleshwaram 18th Cross" },
+    { "No": "271A", "Type": "Regular", "Origin": "KBS (Majestic)", "Destination": "Abbigere", "Via": "Central, Malleshwaram, Tata Inst." },
+    { "No": "273C", "Type": "Regular", "Origin": "Jalahalli Cross", "Destination": "Majestic", "Via": "*(No intermediate stops listed)*" },
+    { "No": "276G", "Type": "Volvo", "Origin": "Vidyaranyapura", "Destination": "Electronics City", "Via": "Kempegowda Bus Station, Corporation, Shantinagar, Madiwala Bommanahalli" },
+    { "No": "276N", "Type": "Regular", "Origin": "Vidyaranyapura", "Destination": "Chikkalasandra", "Via": "BEL Circle, Mathikere, Kempegowda Bus Station, KR Market, Basavanagudi, Monotype" },
+    { "No": "278B", "Type": "Regular", "Origin": "Bhoopasandra", "Destination": "Jeevan Bhima Nagar", "Via": "Mekhri Circle, Shivajinagar, Ulsoor" },
+    { "No": "279F", "Type": "Regular", "Origin": "Bhoopasandra", "Destination": "Uttarahalli", "Via": "Corporation, KR Market, 276N" },
+    { "No": "285", "Type": "Regular", "Origin": "Market", "Destination": "Rajankunte", "Via": "Majestic, Shivananda, Mekhri Circle, Hebbala, Kodighalli, Yelahanka NES, Ananthapura Gate." },
+    { "No": "285 MK", "Type": "Regular", "Origin": "Market", "Destination": "Doddballapur", "Via": "Majestic, Shivananda, Mekhri Circle, Hebbala, Kodighalli, Yelahanka NES, Ananthapura Gate, Rajankunte." },
+    { "No": "285 M", "Type": "Regular", "Origin": "Majestic or Mysore Bank", "Destination": "Doddaballapur", "Via": "Mekhri Circle, Hebbala, Kodighalli, Yelahanka NES, Ananthapura Gate, Rajankunte." },
+    { "No": "288", "Type": "Regular", "Origin": "KR Market", "Destination": "Thindlu", "Via": "Mekhri Circle, Hebbala, Kodighalli." },
+    { "No": "288 A", "Type": "Regular", "Origin": "Shivaji Nagar", "Destination": "Kodigehalli", "Via": "Mekhri Circle, Hebbala, Sahakar Nagar." },
+    { "No": "290D", "Type": "Regular", "Origin": "KBS (Majestic)", "Destination": "Ambedkar Colg", "Via": "KG Road, Cant Rly Station," },
+    { "No": "298 M", "Type": "Regular", "Origin": "Majestic", "Destination": "Devanahalli", "Via": "Shivananda, Mekhri Circle, Hebbala, Kodighalli, Yelahanka Police Station, Yelahanka Old Town." },
+    { "No": "300", "Type": "Regular", "Origin": "Banaswadi", "Destination": "Shivajinagar", "Via": "Frazer Town, Coles Park, Bamboo Bazaar, Queens Road, Indian Express, Shivajinagar." },
+    { "No": "300Q", "Type": "Regular", "Origin": "Banaswadi", "Destination": "Padmanabhanagar", "Via": "Shivajinagar, Shantinagar, Jayanagar 4th block" },
+    { "No": "301E", "Type": "Regular", "Origin": "ITI Colony", "Destination": "Jayanagar 4th block", "Via": "Banaswadi, Shivajinagar, Shantinagar" },
+    { "No": "302A, 302F", "Type": "Regular", "Origin": "Babusapalya", "Destination": "Kempegowda Bus Station", "Via": "Babusapalya, Mantap, Om Shakti Temple, Uttam Sagar, Ayyappa Temple, Indian Oil, Maruthi Sevanagar, Jai Bharath Nagar, ITC, Mosque Road, Frazer Town, Coles Park, Queens Road, Indian Express, Vidhan Soudha, KR Circle, Mysore Bank, KBS." },
+    { "No": "314", "Type": "Regular", "Origin": "Shivajinagar", "Destination": "CV Raman Nagar", "Via": "MG Road, Ulsoor, Indiranagar, Thippasandra, BEML gate" },
+    { "No": "314A", "Type": "Regular", "Origin": "Shivajinagar", "Destination": "DRDO 2nd Phase", "Via": "MG Road, Ulsoor, Indiranagar, Thippasandra, BEML gate, CV Raman Nagar, Kaggadasapura" },
+    { "No": "314B", "Type": "Regular", "Origin": "KBS (Majestic)", "Destination": "CV Raman Nagar", "Via": "Corporation, Mayo Hall, Ulsoor, Indiranagar, Thippasandra, BEML gate" },
+    { "No": "314D", "Type": "Regular", "Origin": "KBS (Majestic)", "Destination": "Vignana Nagar", "Via": "Corporation, Mayo Hall, Ulsoor, Indiranagar, Thippasandra, BEML gate, Mallesh Palya" },
+    { "No": "314E", "Type": "Regular", "Origin": "KBS (Majestic)", "Destination": "DRDO 2nd Phase", "Via": "Corporation, Mayo Hall, Ulsoor, Indiranagar, Thippasandra, BEML gate, CV Raman Nagar, Kaggadasapura" },
+    { "No": "314F", "Type": "Regular", "Origin": "KR Market", "Destination": "Basavanagar", "Via": "Town Hall, Mayo Hall, Ulsoor, Indiranagar, Thippasandra, BEML gate, Vignana Nagar" },
+    { "No": "314G", "Type": "Regular", "Origin": "KBS (Majestic)", "Destination": "Bhyrasandra", "Via": "Corporation, Mayo Hall, Ulsoor, Indiranagar, Thippasandra, BEML gate, GM Palya" },
+    { "No": "314H", "Type": "Regular", "Origin": "KBS (Majestic)", "Destination": "Malleshpalya", "Via": "Corporation, Mayo Hall, Ulsoor, Indiranagar, Thippasandra, BEML gate, G M Palya" },
+    { "No": "314K", "Type": "Regular", "Origin": "CV Raman Nagar", "Destination": "Chennamanakere Achukattu", "Via": "Thippasandra, CMH Road, Trinity Circle, Vellara Junction, KH Road, Lalbagh West Gate, National College, Hanumantanagar" },
+    { "No": "314N", "Type": "Regular", "Origin": "Shivajinagar", "Destination": "Vignananagar", "Via": "MG Road, Ulsoor, Indiranagar, Thippasandra, Malleshpalya" },
+    { "No": "315B, A", "Type": "Regular", "Origin": "KBS (Majestic)", "Destination": "Narayanapura", "Via": "KG Road, Richmond Road." },
+    { "No": "315K", "Type": "Regular", "Origin": "KBS(Majestic)", "Destination": "K.R.Puram", "Via": "Kasturinagar, Channasandra Railway Bridge, Ramamurthy Nagar" },
+    { "No": "315-L", "Type": "Regular", "Origin": "KBS(Majestic)", "Destination": "Ramamurthy Nagar", "Via": "Isolation Hospital, Kasturinagar" },
+    { "No": "328B", "Type": "Regular", "Origin": "Hosakote", "Destination": "Sarjapura", "Via": "Kadugodi, Varthur, Bommasandra" },
+    { "No": "328H", "Type": "Regular", "Origin": "Hosakote", "Destination": "Attibelle", "Via": "Kadugodi, Whitefield, Varthur, Bommsandra, Sarjapura, Indiabele" },
+    { "No": "328HA", "Type": "Regular", "Origin": "Kadugodi", "Destination": "Attibelle", "Via": "*(No intermediate stops listed)*" },
+    { "No": "329C", "Type": "Regular", "Origin": "KR Market", "Destination": "Kotur", "Via": "Town Hall, Corporation, MG Road, Domlur, HAL, Marathalli, Siddapura, Kodi, Varthur, Madhura Nagar, Vaalepura" },
+    { "No": "329G", "Type": "Regular", "Origin": "Shivajinagar", "Destination": "Kotur", "Via": "MG Road, Domlur, HAL, Marathalli, Siddapura, Kodi, Varthur, Madhura Nagar, Vaalepura" },
+    { "No": "333B", "Type": "Regular", "Origin": "KBS (Majestic)", "Destination": "AECS Layout", "Via": "Richmond Road." },
+    { "No": "333J", "Type": "Regular", "Origin": "KBS (Majestic)", "Destination": "Airport", "Via": "Richmond Road, Mayohall, Rajeshwari" },
+    { "No": "334E", "Type": "Regular", "Origin": "Domlur", "Destination": "Hosakote", "Via": "HAL, Marathahalli, Vathoor Kodi, Whitefield, Kadugodi" },
+    { "No": "348F, E", "Type": "Regular", "Origin": "KBS (Majestic)", "Destination": "Agara", "Via": "KG Road, JC Road, Lalbagh Main Gate, Dairy" },
+    { "No": "356J", "Type": "Regular", "Origin": "Yelahanka Satellite Town", "Destination": "Electronic City", "Via": "Mekhri circle, Kempegowda Bus Station, Madiwala" },
+    { "No": "359A", "Type": "Regular", "Origin": "KBS (Majestic)", "Destination": "Adigondanahalli", "Via": "Bommanhalli" },
+    { "No": "364F", "Type": "Regular", "Origin": "KBS (Majestic)", "Destination": "Arekere", "Via": "Jayadeva, Bannergatta Road" },
+    { "No": "365M", "Type": "Regular", "Origin": "Yelahanka Satellite Town", "Destination": "Bannerghatta National Park", "Via": "Kempegowda Bus Station, Dairy Circle" },
+    { "No": "366P", "Type": "Regular", "Origin": "Bagalkunte", "Destination": "Bannerghatta National Park", "Via": "Jalahalli Cross, KR Market, Lalbagh, Jayanagar 4th Block" },
+    { "No": "369F", "Type": "Regular", "Origin": "KBS (Majestic)", "Destination": "AECS Dental Colgs", "Via": "*(No intermediate stops listed)*" },
+    { "No": "369M", "Type": "Regular", "Origin": "Hulimavu", "Destination": "Vijayanagar", "Via": "Jayanagar East End, Jayanagar 4th block, Gandhi Bazaar, MCTC" },
+    { "No": "375", "Type": "Regular", "Origin": "Kengeri Shirke", "Destination": "Byrasandra (Jayanagar)", "Via": "via Kengeri, Uttarahalli, Jayanagar TTMC" },
+    { "No": "375A", "Type": "Volvo", "Origin": "Kengeri Shirke", "Destination": "Electronic City", "Via": "Kengeri, Uttarahalli, Banashankari, Silk board, Bommanhalli" },
+    { "No": "375 B", "Type": "Regular", "Origin": "Shantinagar", "Destination": "Kengeri Shirke", "Via": "Jayanagar, Banashankari, Uttarahalli, Kengeri" },
+    { "No": "378", "Type": "Regular", "Origin": "Kengeri", "Destination": "Electronic City", "Via": "Uttarahalli, Konanakunte Cross, Gottigere, Bettadasapura, Neeladri, WIPRO" },
+    { "No": "378A", "Type": "Regular", "Origin": "Jigani", "Destination": "Kengeri", "Via": "Via 378 route" },
+    { "No": "378B", "Type": "Regular", "Origin": "Javanagar 4th Block", "Destination": "Electronic city", "Via": "Jayanagar 5th block, JP Nagar 1st phase, Jambusavari Dinne, Gottigere, 378 route" },
+    { "No": "399", "Type": "Regular", "Origin": "Anekal", "Destination": "Hosakote", "Via": "Attibelle, Sarjapura, Dommsandra, Varthur, Kadugodi" },
+    { "No": "399C", "Type": "Regular", "Origin": "Anekal", "Destination": "Chikka Tirupati", "Via": "Attibelle, Sarjapur" },
+    { "No": "401", "Type": "Regular", "Origin": "Yelahanka", "Destination": "Yeshvantapur", "Via": "Vidyaranyapura, Mathikere, Hosakerehalli Cross" },
+    { "No": "401B", "Type": "Regular", "Origin": "Yelahanka", "Destination": "Hampi Nagar", "Via": "Vidyaranyapura, Mathikere, Yeshvantapur, Isckon, West of Chord Road, Vijayanagar" },
+    { "No": "401K", "Type": "Regular", "Origin": "Yelahanka", "Destination": "Kengeri", "Via": "Kengeri Satellite Town, West of Chord Road, Yeshwanthpur" },
+    { "No": "401M", "Type": "Regular", "Origin": "Yeshvantapur", "Destination": "Kengeri TTMC", "Via": "Gorguntepalya, Kamakshipalya, Nagarbhavi BDAcomplex, Kengeri Satellite Town" },
+    { "No": "401P", "Type": "Regular", "Origin": "Kengeri", "Destination": "Yeshwanthpur", "Via": "West of Chord Road" },
+    { "No": "401S", "Type": "Regular", "Origin": "Yeshwantapura", "Destination": "Chikkalsandra", "Via": "Rajajinagar, Vijayanagar, Nayandahalli, Kamakyа" },
+    { "No": "402", "Type": "Regular", "Origin": "Market", "Destination": "Yelahanka Satellite Town", "Via": "Majestic, Mekhri Circle, Hebbal, Yelahanka NES, Upanagara." },
+    { "No": "402 B & 402 D", "Type": "Regular", "Origin": "Majestic", "Destination": "Yelahanka Satellite Town", "Via": "Mekhri Circle, Hebbal, Yelahanka NES, Upanagara." },
+    { "No": "402 C", "Type": "Regular", "Origin": "Majestic", "Destination": "Attur Layout", "Via": "Mekhri Circle, Hebbal, Yelahanka NES, Upanagara." },
+    { "No": "402G", "Type": "Regular", "Origin": "ISRO Layout", "Destination": "Yelahanka Satellite Town", "Via": "KR Road, KR Market, Kempegowda Bus Station, Hebbal" },
+    { "No": "402M", "Type": "Regular", "Origin": "Chikkalasandra", "Destination": "Yelahanka Satellite Town", "Via": "Banashankari, KR Road, KR Market, Majestic, Hebbal" },
+    { "No": "410", "Type": "Regular", "Origin": "Jalahalli Cross", "Destination": "Bommanhalli", "Via": "Sunkadkatte, Vijayanagar, Nayandahalli, Banashankari, Silk Board" },
+    { "No": "410C", "Type": "Regular", "Origin": "Vijayanagar", "Destination": "Silk Board", "Via": "Same as 410" },
+    { "No": "410D", "Type": "Regular", "Origin": "Electronic City", "Destination": "Bharathnagar", "Via": "Bommanhalli, Silk Board, Banashankari, Nayandahalli, Vijayanagar, Sunkdagatte" },
+    { "No": "410E", "Type": "Regular", "Origin": "Agara", "Destination": "Jalahalli Cross", "Via": "Sunkadgatte, Vijayanagar, Nayandahalli, Banashankari, Silk Board" },
+    { "No": "412", "Type": "Regular", "Origin": "Hennur Cross", "Destination": "ISRO Layout", "Via": "Kammanahalli, Bayyapanahalli, Indiranagar 100 ft Road, Domlur Layout, Inner Ring Road, Kormangala, Silk Board, BTM Layout, Banashankari, Kadirenahalli Cross, Kumaraswamy Layout" },
+    { "No": "414", "Type": "Regular", "Origin": "K.Narayanapura", "Destination": "Hampi Nagar", "Via": "Maekhri Circle, Sadhashivanagar, Malleshwaram Circle, Navrang" },
+    { "No": "415S", "Type": "Regular", "Origin": "Vishvanatha Nagenahalli", "Destination": "Jayanagar 9th block", "Via": "RT Nagar, KR Market" },
+    { "No": "500A", "Type": "Regular", "Origin": "Banashankari", "Destination": "Hebbal", "Via": "BTM Layout, Silk Board, Agara, Marathahalli, KR Puram, Rama Murthy Nagar Junction, Kalyan Nagar" },
+    { "No": "500AA", "Type": "Regular", "Origin": "Yelahanka Satellite Town", "Destination": "KR Pura", "Via": "via Hebbal, Kalyan nagar" },
+    { "No": "500BM", "Type": "Volvo", "Origin": "Brigade Millenium (JP Nagar 7th Phase)", "Destination": "ITPL", "Via": "East End, Silk Board, Marathahalli" },
+    { "No": "500C", "Type": "Regular", "Origin": "Central Silk Board", "Destination": "KR Pura", "Via": "Agara, Marathahalli, KR Pura Rly Station, Ramamurthy Nagar, ITI Circle" },
+    { "No": "500C", "Type": "Volvo", "Origin": "Banashankari", "Destination": "ITPL", "Via": "Silk Board, Agara, Marathahalli, Vydehi Hospital" },
+    { "No": "500CB", "Type": "Volvo", "Origin": "Arekere Mico Layou", "Destination": "ITPL", "Via": "Arekere Gate, Bilekahalli, Jayadeva Hospital (Shoppers Stop), Silk board, Agara, Marathahali, Vydehi Hospital" },
+    { "No": "500D", "Type": "Regular", "Origin": "Hebbal", "Destination": "Central Silk Board", "Via": "Agara, Marathahalli, KR Pura Rly Station" },
+    { "No": "500DB", "Type": "Volvo", "Origin": "Hebbal", "Destination": "ITPL", "Via": "Marathahalli, Kundalahalli" },
+    { "No": "500DE", "Type": "Volvo", "Origin": "Vidyaranyapura", "Destination": "ITPL", "Via": "Hebbal, KR Pura, Marathahalli, Kundalahalli" },
+    { "No": "500DF", "Type": "Volvo", "Origin": "Hebbal", "Destination": "ITPL", "Via": "KR Pura, Hoodi Circle, Graphite Signal" },
+    { "No": "500K", "Type": "Volvo", "Origin": "Vijayanagar", "Destination": "ITPL", "Via": "Chandra Layout, Nayandahalli, PESIT, Kathriguppe, Banashankari, Silk Board, Agara, Marathahalli" },
+    { "No": "500KB", "Type": "Volvo", "Origin": "Mathikere", "Destination": "ITPL", "Via": "Yeshvantapur, Vijayanagar, 500K (Volvo)" },
+    { "No": "500KG", "Type": "Volvo", "Origin": "Global Village (Mysore Road)", "Destination": "ITPL", "Via": "Nayandahalli, PESIT, Banashankari, Sangam Circle, BTM Layout, Silk Board, Marathahalli" },
+    { "No": "500KM", "Type": "Volvo", "Origin": "Kalyani Magnum (J.P.Nagar 4th phase)", "Destination": "ITPL", "Via": "East End, Silk Board, Marathahalli" },
+    { "No": "505", "Type": "Volvo", "Origin": "ITPL", "Destination": "Electronic City", "Via": "Marathahalli, Silk Board" },
+    { "No": "505A", "Type": "Volvo", "Origin": "Jeevanbhimanagar", "Destination": "Electronic City", "Via": "Koramangla Water Tank, Madiwala" },
+    { "No": "507", "Type": "Regular", "Origin": "KR Pura Railway Station", "Destination": "Sunkadkatte", "Via": "Kalyan Nagar, Hebbal, BEL circle, HMT, Jalahalli Cross, Peenya 2nd stage" },
+    { "No": "600K", "Type": "Volvo", "Origin": "Vijayanagar", "Destination": "Electronic City", "Via": "PESIT, Banashankari, Silk board, Bommanhalli, Hosa Road Junction" },
+    { "No": "BC-1", "Type": "BigConnect", "Origin": "Doddenakundi", "Destination": "Bellandur", "Via": "Chinnapanhalli, Marathahalli, Yamalur" },
+    { "No": "BC-1A", "Type": "BigConnect", "Origin": "Marathahalli Bridge", "Destination": "Electronic City", "Via": "Sarjapur Road, Haralur, Central Jail, Konappana Agrahara" },
+    { "No": "BC-2", "Type": "BigConnect", "Origin": "Kodathi Gate", "Destination": "Varthoor Kodi", "Via": "Gunjur" },
+    { "No": "BC-3A", "Type": "BigConnect", "Origin": "HSR Layout CPWD", "Destination": "St. Johns", "Via": "Silk Board, Madiwala" },
+    { "No": "BC-4", "Type": "BigConnect", "Origin": "Banashankari", "Destination": "Yelenhalli", "Via": "Konanakunte Cross, Jambusavari Dinne, Meenakshi Temple" },
+    { "No": "BC-4A", "Type": "BigConnect", "Origin": "Jayanagar 4th Block TTMC", "Destination": "Yelenhalli", "Via": "Jayadeva, Bilekhalli, Arekere Gate" },
+    { "No": "BC-5", "Type": "BigConnect", "Origin": "Kengeri", "Destination": "Kaggalipura", "Via": "Agara, Konasandra" },
+    { "No": "BC-6", "Type": "BigConnect", "Origin": "Uttarahalli", "Destination": "Ullal Satellite Town", "Via": "Rajarajeshwari Temple, Bangalore University" },
+    { "No": "BC-6A", "Type": "BigConnect", "Origin": "Kengeri", "Destination": "Ullal Satellite Town", "Via": "Kengeri Satellite Town, Visveshwaraiah Layout 2nd, 4th and 6th Blocks" },
+    { "No": "BC-7", "Type": "BigConnect", "Origin": "Ullal Satelite Town", "Destination": "Peenya 2nd stage", "Via": "Visveshwaraiah Layout 7th Block, Byadarahalli, Harohalli, Peenya 4th Stage" },
+    { "No": "BC-7A", "Type": "BigConnect", "Origin": "Kodigehalli", "Destination": "Madanayakanhalli", "Via": "BEL Circle, Bagalkunte, BIEC" },
+    { "No": "BC-7B", "Type": "BigConnect", "Origin": "Byadarahalli 8th Mile Tumkur Road", "Destination": "Karirobanhalli", "Via": "*(No intermediate stops listed)*" },
+    { "No": "BC-8", "Type": "BigConnect", "Origin": "Jalahalli Cross", "Destination": "Vidyaranyapura", "Via": "BEL Market, Doddabommasandra, Nagaland Circle" },
+    { "No": "BC-8A", "Type": "BigConnect", "Origin": "Abbigere", "Destination": "Peenya 2nd Stage", "Via": "Jalahalli West" },
+    { "No": "BC-9", "Type": "BigConnect", "Origin": "Byatarayanpura", "Destination": "Nagavara junction", "Via": "Amruthahalli, Vidyasagara" },
+    { "No": "BC-9A", "Type": "BigConnect", "Origin": "Hebbal Ring Road", "Destination": "Bagalur", "Via": "Nagavara" },
+    { "No": "BC-11", "Type": "BigConnect", "Origin": "Byatarayanpura", "Destination": "Kothanur (Hennur)", "Via": "Dhanvanthri Hospital, Sofia College, K Narayanapura" },
+    { "No": "G-1", "Type": "Big10", "Origin": "MG Road", "Destination": "Kadugodi", "Via": "Domlur, HAL Main Gate, Marathahalli, Varthoor, Whitefield" },
+    { "No": "G-2", "Type": "Big10", "Origin": "Brigade Road", "Destination": "Sarjapura", "Via": "Austin Town, Viveknagar, Koramangla Depot, Agara, Kodathi, Dommasandra" },
+    { "No": "G-3", "Type": "Big10", "Origin": "Brigade Road", "Destination": "Electronic city", "Via": "Adugodi, St. Johns, Madiwala, Bommanhalli" },
+    { "No": "G-4", "Type": "Big10", "Origin": "Brigade Road", "Destination": "Bannerghatta National Park", "Via": "Adugodi, Dairy Circle, Gottigere" },
+    { "No": "G-5", "Type": "Big10", "Origin": "Corporation", "Destination": "Kaggalipura", "Via": "KR Market, Basavanagudi Police Station, South End Circle, Banashankari, Jarganahalli, Konanakunte Cross, Talaghattapura," },
+    { "No": "G-6", "Type": "Big10", "Origin": "Shantinagar Bus Stand", "Destination": "Kengeri Satellite Town", "Via": "KR Market, Sirsi Circle, Bapuji Nagar, MCTC, Kengeri" },
+    { "No": "G-7", "Type": "Big10", "Origin": "Kempegowda Bus Station", "Destination": "Janapriya Township", "Via": "Sunkadakatte" },
+    { "No": "G-8", "Type": "Big10", "Origin": "M.G.Road Metro station", "Destination": "Nelamangala", "Via": "Shivajinagar, Mekhri Circle, Yeshvantapur, Jalahalli Cross" },
+    { "No": "G-9", "Type": "Big10", "Origin": "M.G.Road Metro station", "Destination": "Yelahanka Satellite Town", "Via": "Shivajinagar, Mekhri Circle, Hebbal" },
+    { "No": "G-10", "Type": "Big10", "Origin": "Corporation", "Destination": "RK Hegde Nagar", "Via": "Shivajinagar, Nagavara" },
+    { "No": "G-11", "Type": "Big10", "Origin": "M.G.Road Metro station", "Destination": "Bagalur", "Via": "Vasanthnagar, Hennur" },
+    { "No": "G-12", "Type": "Big10", "Origin": "Shantinagar", "Destination": "Hosakote", "Via": "Richmond Circle, Ulsoor, NGEF, KR Puram" },
+    { "No": "B-3", "Type": "Blue Route", "Origin": "Electronic City", "Destination": "Peenya 2nd stage", "Via": "via Shivajinagar bus stand" },
+    { "No": "C-1", "Type": "Big Circle", "Origin": "Hebbal", "Destination": "Kengeri", "Via": "Gorguntepalya, Kamakshipalya, Nagarabavi, Kengeri Satellite Town" },
+    { "No": "C-3", "Type": "Big Circle", "Origin": "Hebbal", "Destination": "Banashankari", "Via": "Gorguntepalya, Kengeri, Nayandahalli, Hosakerahalli" },
+    { "No": "D-5", "Type": "Big Circle", "Origin": "Banashankari", "Destination": "Hebbal", "Via": "Silk Board, Marathahalli, KR Pura, Kalyan Nagar" },
+    { "No": "D-6", "Type": "Big Circle", "Origin": "Kengeri Satellite Town", "Destination": "Kadugodi", "Via": "Kengeri, PESIT, Banashankari, Agara, Marathahali, ITPL" },
+    { "No": "D-9", "Type": "Big Circle", "Origin": "Banashankari", "Destination": "Marathahalli", "Via": "Silk Board, Agara" },
+    { "No": "D-12", "Type": "Big Circle", "Origin": "Banashankari", "Destination": "Tin Factory", "Via": "Silk Board, Agara, Marathahalli" },
+    { "No": "K-1", "Type": "Chikka Circle", "Origin": "St. John's Hospital", "Destination": "Yeshvantapur", "Via": "Ejpura, Domlur, Ulsoor, Shivajinagar, Indian Express, Mekhri Circle" },
+    { "No": "K-2", "Type": "Chikka Circle", "Origin": "Hebbal", "Destination": "MCTC", "Via": "Ramaiah Hospital, Yeshwanthpura, Iskon, Vijaynagar" },
+    { "No": "K-3", "Type": "Chikka Circle", "Origin": "Basaweshwaranagar", "Destination": "Koramangala", "Via": "Vijayanagar, Chamarajpet, South End Circle, Jayanagar 4th block, Carmel Convent, Dairy Circle, St. John's Hospital" },
+    { "No": "K-4", "Type": "Chikka Circle", "Origin": "Nrupathunga nagar", "Destination": "Jeevanbhimanagar", "Via": "Chandra Layout, MCTC, Corporation, Ulsoor, Indiranagar" },
+    { "No": "K-5", "Type": "Chikka Circle", "Origin": "Jalahalli Cross", "Destination": "HSR Layout BDA Complex", "Via": "Yeshvantapur, Malleshwaram, Swastik, Corporation, Nanjappa Circle, Adugodi, St. Johns, Koramangala bus Stand" },
+    { "No": "K-6", "Type": "Chikka Circle", "Origin": "Jambusavari Dinne", "Destination": "Kalyan nagar", "Via": "Kothanur Dinne, JP Nagar 15th Cross, Jayanagar, Shantinagar, Lingarajapura" },
+    { "No": "S33K", "Type": "Regular", "Origin": "KBS (Majestic)", "Destination": "Ambedkar Nagar", "Via": "Richmond Road, M.G. Road" },
+    { "No": "BIAS-4", "Type": "Airport (Volvo)", "Origin": "Old Airport(HAL)", "Destination": "KIA", "Via": "Jeevanbhimanagar, Indiranagar, Old Madras Road, Trinity Circle, Mekhri Circle, Hebbal" },
+    { "No": "BIAS-5", "Type": "Airport (Volvo)", "Origin": "JP Nagar 6th Phase", "Destination": "KIA", "Via": "Jayanagar 4th Block, Shantinagar, M.G.Road, Mount Carmel, Windsor Manor, Mekhri circle, Hebbal" },
+    { "No": "BIAS-6", "Type": "Airport (Volvo)", "Origin": "Kadugodi", "Destination": "KIA", "Via": "Hope Farm, Whitefield Post Office, Siddapura, Marathahalli Bridge, HAL, Leela Palace, Royal Orchid, Domlur, Taj Residency, Lakeside Hospital, St.Johns Road, JC Nagara" },
+    { "No": "BIAS-7", "Type": "Airport (Volvo)", "Origin": "HSR Layout", "Destination": "KIA", "Via": "Jakkasandra, St. John's, Shantinagar, M.G.Road, Vasanthanagar, Mekhri Circle, Hebbal" },
+    { "No": "BIAS-7A", "Type": "Airport (Volvo)", "Origin": "HSR Layout", "Destination": "KIA", "Via": "Jakkasandra, Koramangala, Sony World, Dell, Trinity Circle, Mekhri Circle, Hebbal" },
+    { "No": "BIAS-8", "Type": "Airport (Volvo)", "Origin": "Electronic City", "Destination": "KIA", "Via": "Bommanahalli, Silk Board, Agara, Marathahalli, KR Pura Rly Stn, Kalyan nagar, Hebbal" },
+    { "No": "BIAS-8A", "Type": "Airport (Volvo)", "Origin": "BTM Layout", "Destination": "KIA", "Via": "Silk Board, via BIAS-8 route" },
+    { "No": "BIAS-9", "Type": "Airport (Volvo)", "Origin": "Majestic", "Destination": "KIA", "Via": "Shivananda Circle, Windsor Manor, Mekhri cirle, Hebbal" },
+    { "No": "BIAS-11", "Type": "Airport (Volvo)", "Origin": "Chikkalasandra", "Destination": "KIA", "Via": "Padmanabhanagar, Hosakerahalli, Nayandahalli, Vijayanagar, Rajajinagar 1st Block, Malleshwaram circle, 18th cross, Sadhashivanagar, Mekhri Circle, Hebbal" },
+    { "No": "BIAS-12", "Type": "Airport (Volvo)", "Origin": "BTM Layout", "Destination": "KIA", "Via": "JP Nagar 3rd Phase, Jayanagar 9th Block, 4th Block, Shantinagar, Corporation, Windsor Manor, Mekhri Circle, Hebbal" }
+];
+   
+
+    let currentConfig = { ...defaultConfig };
+
+    function filterRoutes() {
+      const fromInput = document.getElementById('fromSearch').value.trim().toUpperCase();
+      const toInput = document.getElementById('toSearch').value.trim().toUpperCase();
+      const routeInput = document.getElementById('routeSearch').value.trim().toUpperCase();
+
+      if (fromInput === '' && toInput === '' && routeInput === '') {
+        document.getElementById('resultsContainer').style.display = 'none';
+        document.getElementById('messageContainer').style.display = 'block';
+        document.getElementById('messageText').textContent = currentConfig.empty_message;
+        return;
+      }
+
+      const filteredData = bmtcData.filter(route => {
+        const routeMatch = routeInput === '' || route.No.toUpperCase().includes(routeInput);
+        
+        const fromMatch = fromInput === '' || 
+          route.Origin.toUpperCase().includes(fromInput) ||
+          route.Via.toUpperCase().includes(fromInput);
+        
+        const toMatch = toInput === '' || 
+          route.Destination.toUpperCase().includes(toInput) ||
+          route.Via.toUpperCase().includes(toInput);
+        
+        return routeMatch && fromMatch && toMatch;
+      });
+
+      renderTable(filteredData);
+    }
+
+    function renderTable(data) {
+      const resultsList = document.getElementById('resultsList');
+      const resultsContainer = document.getElementById('resultsContainer');
+      const messageContainer = document.getElementById('messageContainer');
+      const resultsCount = document.getElementById('resultsCount');
+
+      resultsList.innerHTML = '';
+
+      if (data.length === 0) {
+        resultsContainer.style.display = 'none';
+        messageContainer.style.display = 'block';
+        document.getElementById('messageText').textContent = currentConfig.no_results_message;
+        return;
+      }
+
+      data.forEach(route => {
+        const typeClass = route.Type.toLowerCase().replace(' ', '-');
+        const typeIcon = route.Type === 'Vajra' ? '⚡' : route.Type === 'Express' ? '🚀' : '🚌';
+        
+        const card = document.createElement('div');
+        card.className = 'bus-card';
+        card.innerHTML = `
+          <div class="bus-card-header">
+            <div class="bus-card-route">
+              <span class="route-badge">${route.No}</span>
+              <span class="type-badge type-${typeClass}">${typeIcon} ${route.Type}</span>
+            </div>
+          </div>
+          <div class="bus-card-body">
+            <div class="route-info">
+              <span class="route-info-icon">🟢</span>
+              <div class="route-info-content">
+                <div class="route-info-label">From</div>
+                <div class="route-info-text">${route.Origin}</div>
+              </div>
+            </div>
+            <div class="route-info">
+              <span class="route-info-icon">🔴</span>
+              <div class="route-info-content">
+                <div class="route-info-label">To</div>
+                <div class="route-info-text">${route.Destination}</div>
+              </div>
+            </div>
+            <div class="via-section">
+              <div class="via-label">🛣️ Route Via</div>
+              <div class="via-text">${route.Via}</div>
+            </div>
+          </div>
+        `;
+        resultsList.appendChild(card);
+      });
+
+      resultsCount.textContent = `${data.length} route${data.length !== 1 ? 's' : ''} found`;
+      resultsContainer.style.display = 'block';
+      messageContainer.style.display = 'none';
+    }
+
+    async function onConfigChange(config) {
+      currentConfig = { ...defaultConfig, ...config };
+      
+      document.getElementById('appTitle').textContent = currentConfig.app_title;
+      document.getElementById('fromSearch').placeholder = currentConfig.search_placeholder;
+      document.getElementById('toSearch').placeholder = 'Enter destination...';
+      document.getElementById('routeSearch').placeholder = currentConfig.route_placeholder;
+      
+      const fromInput = document.getElementById('fromSearch').value.trim();
+      const toInput = document.getElementById('toSearch').value.trim();
+      const routeInput = document.getElementById('routeSearch').value.trim();
+      
+      if (fromInput === '' && toInput === '' && routeInput === '') {
+        document.getElementById('messageText').textContent = currentConfig.empty_message;
+      }
+    }
+
+    function mapToEditPanelValues(config) {
+      const finalConfig = { ...defaultConfig, ...config };
+      return new Map([
+        ["app_title", finalConfig.app_title],
+        ["search_placeholder", finalConfig.search_placeholder],
+        ["route_placeholder", finalConfig.route_placeholder],
+        ["empty_message", finalConfig.empty_message],
+        ["no_results_message", finalConfig.no_results_message]
+      ]);
+    }
+
+    function mapToCapabilities(config) {
+      return {
+        recolorables: [],
+        borderables: [],
+        fontEditable: undefined,
+        fontSizeable: undefined
+      };
+    }
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities,
+        mapToEditPanelValues
+      });
+    }
+
+    document.getElementById('fromSearch').addEventListener('keyup', filterRoutes);
+    document.getElementById('toSearch').addEventListener('keyup', filterRoutes);
+    document.getElementById('routeSearch').addEventListener('keyup', filterRoutes);
+
+    onConfigChange(window.elementSdk ? window.elementSdk.config : defaultConfig);
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9a587dbba33474f4',t:'MTc2NDMxODQ5OS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
